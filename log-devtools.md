@@ -241,3 +241,16 @@ It appends every `status: open` gap, deduped by id (re-running is a no-op), and 
   - Cheaper: nothing to make cheaper — the correct cost here was zero, and it was zero.
 
 - Gap: no gaps this turn.
+
+## 2026-08-15 — Fast-forward main to the game branch
+
+- Value: **inconclusive** — no code changed. A ref move: `main` was a direct ancestor of
+  `harness/install-0.18.0`, so this was `merge --ff-only` and the resulting tree is
+  byte-identical (`git diff main harness/install-0.18.0` is empty).
+  - Expected: nothing. No file content changed.
+  - Got: n/a — no runner was started. Re-running the gates would only re-confirm a tree git
+    had already proved identical to the one verified two entries above.
+  - Found: nothing.
+  - Cheaper: nothing — the correct cost was zero.
+
+- Gap: no gaps this turn.
