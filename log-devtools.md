@@ -157,3 +157,70 @@ It appends every `status: open` gap, deduped by id (re-running is a no-op), and 
 <!-- END godot-selftest-harness-format -->
 
 <!-- Entries below, newest at the bottom. -->
+
+## 2026-08-15 — Build Fifjadsiaiofjudsew from a keyboard mash (whole game, first shift)
+
+- Value: **warranted** — runtime produced three claims the diff could not, and one of them
+  (the lamp cannot reach the door from across the room) is load-bearing design information
+  that the unit tests are structurally incapable of expressing.
+  - Expected: that both drawn constraints key off the SAME live lamp in `_process` — goodwill
+    drains when and only when the lamp is on the Principal, and the door relocates when and
+    only when the lamp is on the door. The unit tests assert each rule in isolation against
+    `Shift` and `ExitDoor`; they cannot show whether `Dispensary` wires the real lamp origin
+    into both, nor whether `REACH`, the seal key and the door's touch radius line up so a
+    shift can be *finished* at all.
+  - Got: goodwill `100.0 -> 100.0` over two game-seconds looking away, then `100.0 -> 87.2`
+    over one game-second with `status.watching=True` — the word "only" in the drawn axis,
+    asserted rather than assumed. The exit held at `bay 4 -> 4` unlit and went `bay 5 -> bay 7`
+    when lit from touching distance. Full winning shift: `RELIEVED`, `6 / 6` filed, `0.0 ML`
+    total variance, `58` goodwill left, clocked out `03:58`.
+  - Found: (1) `the exit relocates when the lamp lands on it` FAILED first — `bay 4 -> 4`.
+    Not a code bug: the door sat 840 px away and `Attention.RANGE` is 545. `ExitDoor.consider()`
+    takes `visible_now` as a **parameter**, so every unit test supplies the answer to the only
+    question that matters in the running game. Added `test_the_door_is_lightable_from_touching_distance`
+    and `test_the_door_is_out_of_lamp_reach_from_the_far_side_of_the_room` to pin both
+    directions. (2) `aim_lamp` was clobbered by `_read_aim`'s mouse read every frame — a
+    scripted lamp lasted one frame, so *every* bridge-driven assertion about looking at
+    something was silently measuring wherever the cursor happened to sit. (3) The dark room
+    rendered inside a mid-grey frame: `rendering/environment/defaults/default_clear_color`
+    in `project.godot` did not take effect, and only a screenshot shows it.
+  - Cheaper: for the two parse errors, `import_check.py` alone (~25 s, no launch) would have
+    done it. For the lamp/door coupling, the aim-lock bug and the clear colour: nothing —
+    all three needed the running game, and the clear colour needed a screenshot specifically.
+
+- Gap: **`name_check.py` passed clean over two hard parse errors** — its own `NOT COVERED:`
+  line is accurate, and the cost is that a clean name gate is worth less than it reads.
+  `python tools/name_check.py` gave `errors: 0 | warnings: 0 | advisory: 2`, and the very
+  next command found `Parse Error: Assigned value for constant "SOLUTION_COLORS" isn't a
+  constant expression` (×4) and `Parse Error: There is already a variable named "offset"
+  declared in this scope`. Workaround: never trust the name gate alone; run `import_check.py`
+  immediately after, which is what the docs already say.
+  - [G-002] status: wontfix | seen: 1 | harness: 0.18.0
+  - Improvement: none available without opening the project, which is the one thing that gate
+    exists not to do. Filing it so the `seen:` count can accumulate as evidence of how often
+    the gap actually bites — if it stays common, the argument for `import_check.py` being the
+    documented *first* gate (with `name_check` reserved for the parallel case) gets stronger.
+
+- Gap: **a project setting silently not applying has no gate at all.**
+  `environment/defaults/default_clear_color=Color(0.035, 0.05, 0.055, 1)` was written into
+  `project.godot` under `[rendering]`, survived the import pass, lint reported
+  `0 error(s), 0 warning(s)`, `validate-all` reported `0 total issues`, and the game still
+  rendered on the stock mid grey. Nothing in the harness reads project settings back from the
+  running game, so the only detection was opening a PNG. Workaround: called
+  `RenderingServer.set_default_clear_color()` in `_ready()` instead.
+  - [G-003] status: open | seen: 1 | harness: 0.18.0
+  - Improvement: a `project-settings [--filter PREFIX]` verb returning `ProjectSettings.get_setting()`
+    for the live session, so "did the setting I wrote actually land" is one read instead of a
+    screenshot. `get-state` cannot do it — `ProjectSettings` is not a node in the tree.
+
+- Gap: **`sample-pixels` / `screenshot` are the only way to catch a light-and-shadow
+  regression, and neither is assertable.** Every visual fix this session (ambient at 0.20
+  rendering the room as a black void, the player washing out to a featureless disc under its
+  own spill light, the tipped carboy covering the flask readout the player pours by) was found
+  by opening a PNG and looking at it. `validate-ui` correctly reported `No UI issues found`
+  throughout — it is a layout check and these are none of its business.
+  - [G-004] status: open | seen: 1 | harness: 0.18.0
+  - Improvement: `sample-pixels --rect` already returns mean/dominant colour; what is missing
+    is the ability to name a rect and a baseline together. A `save-pixel-baseline` /
+    `pixel-diff` pair keyed on named rects (the way `save-ui-baseline` already works for
+    layout) would turn "is the room still readable" into a gate rather than an inspection.

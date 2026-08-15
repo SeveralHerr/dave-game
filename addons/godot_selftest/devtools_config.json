@@ -10,7 +10,41 @@
   ],
   "name_check_extra_types": [],
   "name_check_ignore": [],
-  "reach_aliases": {},
+  "reach_aliases": {
+    "game/attention.gd": [
+      "game/dispensary.gd",
+      "game/schematic.gd"
+    ],
+    "game/shift.gd": [
+      "game/dispensary.gd"
+    ],
+    "game/ledger.gd": [
+      "game/dispensary.gd"
+    ],
+    "game/order.gd": [
+      "game/dispensary.gd",
+      "ui/hud.gd"
+    ],
+    "game/layout.gd": [
+      "game/room.gd",
+      "game/dispensary.gd"
+    ],
+    "game/palette.gd": [
+      "game/room.gd",
+      "game/station.gd"
+    ],
+    "game/light_textures.gd": [
+      "game/player.gd",
+      "game/principal.gd"
+    ],
+    "scripts/ui/ui_theme.gd": [
+      "ui/hud.gd",
+      "game/station.gd"
+    ],
+    "scripts/ui/ui_motion.gd": [
+      "scripts/ui/results_screen.gd"
+    ]
+  },
   "reach_headless_dirs": [
     "tools/"
   ],
@@ -23,7 +57,7 @@
     "right": 0,
     "bottom": 0
   },
-  "main_scene": "",
+  "main_scene": "res://main.tscn",
   "entry_hook": {
     "node_path": "",
     "method": ""

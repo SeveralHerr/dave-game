@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Self-test harness scratch. The verify ledger is the one durable record here — it is the
+# denominator for "how often was this harness load-bearing", and its value is entirely in
+# being long. Everything else (tree snapshots, run.json, launch and import logs) is an
+# input to a single run, not a record of one.
+.devtools/*
+!.devtools/verify-runs.jsonl
