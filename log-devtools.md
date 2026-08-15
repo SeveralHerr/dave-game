@@ -224,3 +224,20 @@ It appends every `status: open` gap, deduped by id (re-running is a no-op), and 
     is the ability to name a rect and a baseline together. A `save-pixel-baseline` /
     `pixel-diff` pair keyed on named rects (the way `save-ui-baseline` already works for
     layout) would turn "is the room still readable" into a gate rather than an inspection.
+
+## 2026-08-15 — Add README with three captioned screenshots
+
+- Value: **overkill** — avoided: triaged out at Phase 0.5, no `res://` change. `README.md`
+  and three PNGs under `docs/screenshots/`; nothing the engine loads, so no gates were run
+  and no ledger row was written.
+  - Expected: nothing. A markdown file and three images cannot change runtime behaviour.
+  - Got: n/a — no runner was started.
+  - Found: nothing about the game. Capturing the screenshots did re-confirm two behaviours
+    from earlier in the session, neither of them new: real mouse motion cleared `_aim_locked`
+    mid-capture and ruined a staged shot (the aim-lock fix working as designed), and a
+    winning run came back `STOOD DOWN` because the lamp was left on the Principal across all
+    six orders, draining goodwill the whole time. Both are the drawn resource axis behaving
+    correctly, not defects.
+  - Cheaper: nothing to make cheaper — the correct cost here was zero, and it was zero.
+
+- Gap: no gaps this turn.
